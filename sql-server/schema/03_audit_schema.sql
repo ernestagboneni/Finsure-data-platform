@@ -50,4 +50,12 @@ CREATE TABLE audit.ErrorLog
     Log_date_time DATETIME DEFAULT GETDATE()   
 );
 
-select * from audit.ETL_RunLog;
+CREATE TABLE audit.DataChangeLog (
+    changed_by NVARCHAR(100) NOT NULL,
+    change_timestamp DATETIME2 NOT NULL,
+    table_name NVARCHAR(200) NOT NULL,
+    row_id NVARCHAR(50) NOT NULL,
+    old_value NVARCHAR(MAX) NULL,
+    new_value NVARCHAR(MAX) NULL,
+    change_reason NVARCHAR(500) NULL
+);  
